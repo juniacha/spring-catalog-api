@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 public class ProductCreateRequest {
-    
+
     @NotBlank(message = "ID produk wajib diisi")
     private String id;
 
@@ -15,6 +15,14 @@ public class ProductCreateRequest {
     @NotNull(message = "Harga produk wajib diisi")
     @Min(value = 1000, message = "Harga minimal Rp 1.000")
     private Double price;
+
+    public ProductCreateRequest() {}
+
+    public ProductCreateRequest(String id, String name, Double price) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+    }
 
     public String getId() {
         return id;

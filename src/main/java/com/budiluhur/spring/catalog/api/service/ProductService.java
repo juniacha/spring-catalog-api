@@ -33,4 +33,16 @@ public class ProductService {
         product.setPrice(request.getPrice());
         return productRepository.save(product);
     }
+
+    public Product updateProduct(String id, ProductCreateRequest request) {
+        Product existing = getProductById(id);
+        existing.setName(request.getName());
+        existing.setPrice(request.getPrice());
+        return productRepository.save(existing);
+    }
+
+    public void deleteProduct(String id) {
+        Product existing = getProductById(id);
+        productRepository.delete(existing);
+    }
 }
